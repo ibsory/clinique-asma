@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Fichiers scannés par Tailwind (v4 détecte aussi automatiquement le projet). */
+@source "../index.html";
+@source "../assets/js/main.js";
+@source "../mentions-legales.html";
+@source "../politique-confidentialite.html";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Bleu médical — couleur de confiance principale */
+  --color-brand-50: #f0f8fe;
+  --color-brand-100: #dcedfb;
+  --color-brand-200: #bee1f8;
+  --color-brand-300: #8ccdf2;
+  --color-brand-400: #4fafe6;
+  --color-brand-500: #1e8fd3;
+  --color-brand-600: #0b6fb8;
+  --color-brand-700: #0a5895;
+  --color-brand-800: #0b4877;
+  --color-brand-900: #0c3d63;
+
+  /* Vert d'eau — vitalité, douceur, modernité */
+  --color-aqua: #2dd4bf;
+  --color-aqua-600: #0fa99a;
+  --color-aqua-700: #0b857b;
+
+  /* Neutres chauds et froids */
+  --color-ink: #062a3f;
+  --color-ink-soft: #33566b;
+  --color-mist: #55707f;
+  --color-sand: #f6f9fc;
+  --color-cloud: #fbfdff;
+  --color-line: #e3edf4;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --shadow-soft: 0 24px 60px -38px rgb(6 42 63 / 0.4);
+  --shadow-card: 0 18px 40px -28px rgb(6 42 63 / 0.35);
+  --shadow-glow: 0 18px 40px -18px rgb(11 111 184 / 0.55);
+}

@@ -1,0 +1,26 @@
+{
+  "name": "clinique-asma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine premium de la Clinique Asma — Zac Mbao, Dakar",
+  "scripts": {
+    "dev:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "build": "npm run build:css",
+    "serve": "node scripts/serve.js",
+    "start": "npm --prefix backend start"
+  },
+  "keywords": [
+    "clinique",
+    "Dakar",
+    "Zac Mbao",
+    "santé",
+    "rendez-vous"
+  ],
+  "author": "Clinique Asma",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

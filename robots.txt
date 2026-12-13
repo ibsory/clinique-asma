@@ -1,0 +1,13 @@
+# Clinique Asma — robots.txt
+# Adapter le domaine si le site est déployé sur une autre URL.
+
+User-agent: *
+Allow: /
+
+# Dossiers techniques à ne pas indexer
+Disallow: /backend/
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /node_modules/
+
+Sitemap: https://cliniqueasma.sn/sitemap.xml

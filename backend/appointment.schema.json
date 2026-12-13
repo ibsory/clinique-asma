@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cliniqueasma.sn/schemas/appointment.schema.json",
+  "title": "Clinique Asma — Demande de rendez-vous",
+  "description": "Schéma de la requête POST /api/appointments et du modèle de données associé.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specialty", "date", "time", "patient", "consent"],
+  "properties": {
+    "specialty": {
+      "type": "string",
+      "description": "Identifiant de la spécialité.",
+      "enum": ["gynecologie", "dentaire", "dermatologie", "pediatrie", "cardiologie", "generale"]
+    },
+    "doctor": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Praticien souhaité. null = premier praticien disponible."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date du rendez-vous (AAAA-MM-JJ), hors dimanche, dans les 90 jours."
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "description": "Heure de début du créneau (HH:MM), par pas de 30 minutes."
+    },
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["firstName", "lastName", "phone"],
+      "properties": {
+        "firstName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "lastName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "phone": {
+          "type": "string",
+          "description": "Numéro sénégalais, avec ou sans indicatif +221.",
+          "pattern": "^(?:\\+?221)?[\\s.-]*(?:7[05678]|3[03])(?:[\\s.-]*\\d){7}$"
+        },
+        "email": {
+          "type": ["string", "null"],
+          "format": "email",
+          "maxLength": 120
+        }
+      }
+    },
+    "reason": {
+      "type": ["string", "null"],
+      "maxLength": 600,
+      "description": "Motif de consultation, facultatif. Peut contenir une donnée de santé : consentement explicite requis."
+    },
+    "consent": {
+      "type": "boolean",
+      "const": true,
+      "description": "Accord explicite sur le traitement des données personnelles."
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 40,
+      "default": "site-web",
+      "description": "Origine de la demande (site-web, whatsapp, telephone…)."
+    },
+    "locale": {
+      "type": "string",
+      "maxLength": 12,
+      "default": "fr-SN"
+    },
+    "website": {
+      "type": "string",
+      "description": "Champ piège anti-spam : doit rester vide.",
+      "maxLength": 0
+    }
+  },
+  "$defs": {
+    "storedAppointment": {
+      "title": "Rendez-vous enregistré",
+      "type": "object",
+      "required": ["id", "reference", "status", "createdAt", "updatedAt"],
+      "properties": {
+        "id": { "type": "string", "description": "Identifiant interne (apt_… ou UUID)." },
+        "reference": {
+          "type": "string",
+          "pattern": "^ASMA-\\d{6}-[A-F0-9]{6}$",
+          "description": "Référence communiquée au patient, ex. ASMA-261209-A1B2C3."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "cancelled", "completed", "no_show"],
+          "default": "pending"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "availabilityResponse": {
+      "title": "Réponse de disponibilité",
+      "type": "object",
+      "required": ["date", "slots"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "slotMinutes": { "type": "integer", "const": 30 },
+        "reason": { "type": "string", "description": "ex. closed_sunday" },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["time", "available"],
+            "properties": {
+              "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+              "available": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
